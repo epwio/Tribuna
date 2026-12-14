@@ -10,10 +10,13 @@ class DiaryController extends Controller {
   $query=(clone $all)->when($r->filled('q'),fn($q)=>$q->where(fn($w)=>$w->where('home','like','%'.$r->q.'%')->orWhere('away','like','%'.$r->q.'%')))
     ->when($r->filled('league'),fn($q)=>$q->where('league',$r->league))
     ->when($r->stars,fn($q)=>$q->where('rating',5));
-  $games=$query->orderByDesc('played_on')->orderByDesc('id')->paginate(8)->withQueryString();
+  $games=(clone $query)->orderByDesc('played_on')->orderByDesc('id')->paginate(8)->withQueryString();
   if($r->is('api/*')) return response()->json($games);
-  $stats=(clone $all)->selectRaw('count(*) as total, sum(home_score+away_score) as goals, avg(rating) as average')->first();
-  return view('dashboard',compact('games','stats')+['leagues'=>$all->distinct()->orderBy('league')->pluck('league'),'intro'=>Maintext::first()]);
+  $stats=(clone $query)->selectRaw('count(*) as total, sum(home_score+away_score) as goals,
+      avg(rating) as average, sum(case when home_score > away_score then 1 else 0 end) as wins,
+      sum(case when home_score = away_score then 1 else 0 end) as draws')->first();
+  $recent=(clone $query)->orderByDesc('played_on')->orderByDesc('id')->limit(12)->get()->reverse()->values();
+  return view('dashboard',compact('games','stats','recent')+['leagues'=>$all->distinct()->orderBy('league')->pluck('league'),'intro'=>Maintext::first()]);
  }
  public function create(){return view('game',['game'=>new Game]);}
  public function store(GameRequest $r){

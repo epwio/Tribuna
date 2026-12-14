@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title','Трибуна') · Дневник болельщика</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@yield('title','Трибуна') · Дневник болельщика</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/analytics.css"><script src="/diary.js"></script></head>
 <body><header><nav><a class="brand" href="/"><i></i>ТРИБУНА</a>
 <a class="optional" href="/about">О проекте</a>
 @auth
@@ -7,7 +7,7 @@
 @if(auth()->user()->is_admin)<a href="/admin">Админка</a>@endif
 <form action="/logout" method="post">@csrf<button class="link">Выйти</button></form>
 @else<a href="/login">Войти</a><a class="btn" href="/register">Регистрация</a>@endauth
-</nav></header>
+<button type="button" aria-label="Переключить тему" id="theme">☾</button></nav></header>
 <main>
 @if(session('ok'))<p class="notice">{{session('ok')}}</p>@endif
 @if($errors->any())<p class="error">{{ $errors->first() }}</p>@endif

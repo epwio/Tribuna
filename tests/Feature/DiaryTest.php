@@ -63,6 +63,18 @@ class DiaryTest extends TestCase {
   $this->withToken($token)->postJson('/api/logout')->assertNoContent();
   $this->assertDatabaseCount('personal_access_tokens',1);
  }
+ public function test_charts_use_the_entire_filtered_diary(){
+  $fan=User::factory()->create();
+  foreach(range(1,13) as $i) $fan->games()->create($this->game);
+  $fan->games()->create(array_replace($this->game,['home'=>'Roma','away_score'=>1,'rating'=>3]));
+  $this->actingAs($fan)->get('/dashboard?page=2')->assertOk()
+    ->assertViewHas('recent',fn($items)=>$items->count()===12 && $items->last()->home==='Roma')
+    ->assertViewHas('stats',fn($s)=>$s->total==14 && $s->wins==13 && $s->draws==1);
+  $this->get('/dashboard?stars=5')->assertDontSee('Roma')
+    ->assertViewHas('stats',fn($s)=>$s->total==13 && $s->goals==13 && $s->draws==0);
+  $this->get('/dashboard?q=Roma')->assertViewHas('stats',fn($s)=>$s->draws==1 && $s->total==1);
+  $this->get('/dashboard?q=Juventus')->assertOk()->assertDontSee('id="bars"',false);
+ }
  public function test_admin(){
   $this->seed();
   $this->actingAs(User::where('is_admin',true)->firstOrFail())->get('/admin/maintexts')->assertOk()->assertSee('Мои матчи');
