@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "Трибуна · проверка API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8042/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "game",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Текст главной страницы",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/maintext",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Текст главной страницы\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Регистрация",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/register",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Тест\",\n  \"email\": \"fan-{{$guid}}@example.com\",\n  \"password\": \"Tribuna27!\",\n  \"password_confirmation\": \"Tribuna27!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Регистрация\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);",
+              "pm.sendRequest({url:pm.collectionVariables.get(\"base\")+\"/logout\",method:\"POST\",header:{Authorization:\"Bearer \"+pm.response.json().token,Accept:\"application/json\"}},(e,r)=>pm.test(\"Отзыв токена регистрации\",()=>pm.expect(r.code).to.equal(204)));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Вход",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"fan@tribuna.test\",\n  \"password\": \"Tribuna27!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Вход\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Профиль",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/profile",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Профиль\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Список матчей",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/games",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Список матчей\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Страница\",()=>pm.expect(pm.response.json().data).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Добавить матч",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/games",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"played_on\": \"2025-05-25\",\n  \"league\": \"Премьер-лига\",\n  \"home\": \"Liverpool\",\n  \"away\": \"Crystal Palace\",\n  \"home_score\": 1,\n  \"away_score\": 1,\n  \"rating\": 4,\n  \"note\": \"Финальный тур\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Добавить матч\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"game\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Открыть карточку",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/games/{{game}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Открыть карточку\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Обновить матч",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/games/{{game}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"played_on\": \"2025-05-25\",\n  \"league\": \"Премьер-лига\",\n  \"home\": \"Liverpool\",\n  \"away\": \"Crystal Palace\",\n  \"home_score\": 1,\n  \"away_score\": 1,\n  \"rating\": 5,\n  \"note\": \"Финальный тур\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Обновить матч\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Оценка изменена\",()=>pm.expect(pm.response.json().rating).to.equal(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Удалить матч",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/games/{{game}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Удалить матч\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отозвать токен",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/logout",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Отозвать токен\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
