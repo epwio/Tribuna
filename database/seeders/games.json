@@ -1,0 +1,122 @@
+[
+  {
+    "played_on": "2025-05-20",
+    "home": "Crystal Palace",
+    "away": "Wolves",
+    "home_score": 4,
+    "away_score": 2,
+    "league": "Премьер-лига",
+    "rating": 5,
+    "note": "Шесть голов. Хочу пересмотреть этот матч."
+  },
+  {
+    "played_on": "2025-05-20",
+    "home": "Man City",
+    "away": "Bournemouth",
+    "home_score": 3,
+    "away_score": 1,
+    "league": "Премьер-лига",
+    "rating": 4,
+    "note": "Запомнилась игра хозяев."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Bournemouth",
+    "away": "Leicester",
+    "home_score": 2,
+    "away_score": 0,
+    "league": "Премьер-лига",
+    "rating": 3,
+    "note": "Уверенная победа дома."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Fulham",
+    "away": "Man City",
+    "home_score": 0,
+    "away_score": 2,
+    "league": "Премьер-лига",
+    "rating": 4,
+    "note": "Гости не пропустили."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Ipswich",
+    "away": "West Ham",
+    "home_score": 1,
+    "away_score": 3,
+    "league": "Премьер-лига",
+    "rating": 5,
+    "note": "Три гола в гостях."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Liverpool",
+    "away": "Crystal Palace",
+    "home_score": 1,
+    "away_score": 1,
+    "league": "Премьер-лига",
+    "rating": 4,
+    "note": "Равная игра до конца."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Man United",
+    "away": "Aston Villa",
+    "home_score": 2,
+    "away_score": 0,
+    "league": "Премьер-лига",
+    "rating": 3,
+    "note": "Два безответных мяча."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Newcastle",
+    "away": "Everton",
+    "home_score": 0,
+    "away_score": 1,
+    "league": "Премьер-лига",
+    "rating": 2,
+    "note": "Всё решил один гол."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Nott'm Forest",
+    "away": "Chelsea",
+    "home_score": 0,
+    "away_score": 1,
+    "league": "Премьер-лига",
+    "rating": 4,
+    "note": "Минимальная победа гостей."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Southampton",
+    "away": "Arsenal",
+    "home_score": 1,
+    "away_score": 2,
+    "league": "Премьер-лига",
+    "rating": 5,
+    "note": "Записать в подборку сезона."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Tottenham",
+    "away": "Brighton",
+    "home_score": 1,
+    "away_score": 4,
+    "league": "Премьер-лига",
+    "rating": 5,
+    "note": "Яркий выезд «Брайтона»."
+  },
+  {
+    "played_on": "2025-05-25",
+    "home": "Wolves",
+    "away": "Brentford",
+    "home_score": 1,
+    "away_score": 1,
+    "league": "Премьер-лига",
+    "rating": 3,
+    "note": "По голу с каждой стороны."
+  }
+]

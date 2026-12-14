@@ -1,0 +1,426 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Трибуна",
+        "description": "Выполните login и вставьте токен в Authorize. Доступны только свои матчи.",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/maintext": {
+            "get": {
+                "summary": "Текст главной страницы",
+                "operationId": "8809275aed7bdf1c8a7aaaaa4774f57b",
+                "responses": {
+                    "200": {
+                        "description": "Текст главной страницы"
+                    }
+                }
+            }
+        },
+        "/api/register": {
+            "post": {
+                "summary": "Регистрация",
+                "operationId": "b7c41d800fffee0e7dcaea9a5d37e02f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "password_confirmation"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Тест"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "test@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "Tribuna27!"
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "example": "Tribuna27!"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Регистрация"
+                    },
+                    "422": {
+                        "description": "Ошибка полей"
+                    }
+                }
+            }
+        },
+        "/api/login": {
+            "post": {
+                "summary": "Вход",
+                "operationId": "1fe56e74f2b2511fb036d56391b7376f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "fan@tribuna.test"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "Tribuna27!"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Вход"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    },
+                    "422": {
+                        "description": "Ошибка полей"
+                    }
+                }
+            }
+        },
+        "/api/profile": {
+            "get": {
+                "summary": "Профиль",
+                "operationId": "3bc6f8604db0383c023fc7cb20a505e9",
+                "responses": {
+                    "200": {
+                        "description": "Профиль"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/games": {
+            "get": {
+                "summary": "Список матчей",
+                "operationId": "7810599e884a559944155b63732c7515",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "league",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "stars",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список матчей"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Добавить матч",
+                "operationId": "8e21706fc0b4a3591afd8d57495a4c01",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "played_on",
+                                    "league",
+                                    "home",
+                                    "away",
+                                    "home_score",
+                                    "away_score",
+                                    "rating"
+                                ],
+                                "properties": {
+                                    "played_on": {
+                                        "type": "string",
+                                        "example": "2025-05-25"
+                                    },
+                                    "league": {
+                                        "type": "string",
+                                        "example": "Премьер-лига"
+                                    },
+                                    "home": {
+                                        "type": "string",
+                                        "example": "Liverpool"
+                                    },
+                                    "away": {
+                                        "type": "string",
+                                        "example": "Crystal Palace"
+                                    },
+                                    "home_score": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "away_score": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "rating": {
+                                        "type": "integer",
+                                        "example": 4
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "example": "Финальный тур"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Добавить матч"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    },
+                    "422": {
+                        "description": "Ошибка полей"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/games/{game}": {
+            "get": {
+                "summary": "Открыть карточку",
+                "operationId": "f28ce8bb655a130d90a089c772409c81",
+                "parameters": [
+                    {
+                        "name": "game",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Открыть карточку"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    },
+                    "404": {
+                        "description": "Запись недоступна"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Обновить матч",
+                "operationId": "a9449d0b1694bd96d20b619b089861e2",
+                "parameters": [
+                    {
+                        "name": "game",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "played_on",
+                                    "league",
+                                    "home",
+                                    "away",
+                                    "home_score",
+                                    "away_score",
+                                    "rating"
+                                ],
+                                "properties": {
+                                    "played_on": {
+                                        "type": "string",
+                                        "example": "2025-05-25"
+                                    },
+                                    "league": {
+                                        "type": "string",
+                                        "example": "Премьер-лига"
+                                    },
+                                    "home": {
+                                        "type": "string",
+                                        "example": "Liverpool"
+                                    },
+                                    "away": {
+                                        "type": "string",
+                                        "example": "Crystal Palace"
+                                    },
+                                    "home_score": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "away_score": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "rating": {
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "example": "Финальный тур"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Обновить матч"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    },
+                    "422": {
+                        "description": "Ошибка полей"
+                    },
+                    "404": {
+                        "description": "Запись недоступна"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Удалить матч",
+                "operationId": "de0b2c4c024d34317fbfcdfffc7f94c9",
+                "parameters": [
+                    {
+                        "name": "game",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Удалить матч"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    },
+                    "404": {
+                        "description": "Запись недоступна"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "summary": "Отозвать токен",
+                "operationId": "df96d4f71be9a37301197a40eacb5f8d",
+                "responses": {
+                    "204": {
+                        "description": "Отозвать токен"
+                    },
+                    "401": {
+                        "description": "Требуется вход"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer"
+            }
+        }
+    }
+}
